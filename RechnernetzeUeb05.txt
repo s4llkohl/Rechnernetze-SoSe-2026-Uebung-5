@@ -1,0 +1,24 @@
+Übung 5 – Rechnernetze
+
+Aufgabe 2
+Nach dem Ersetzen braucht man kein Passwort mehr zum Login, wodurch der Anmelde-Prozess sehr viel schneller wird. Der erstellte Schlüssel ist um einiges komplexer als ein einfaches Passwort, was man theoretisch mit Brute-Force erraten kann, und somit auch deutlich schwieriger zu erraten, was die Sicherheit erhöht.
+Aufgabe 3
+a) mkdir 1 2
+b) exit
+New-Item -Path . -Name "lokal.txt" -ItemType "file" -Value "eine kleine Textdatei"
+scp lokal.txt s1elcrem@2026s.ag-syssoft.org:~/1/
+ssh s1elcrem@2026s.ag-syssoft.org
+c) cd ~/2
+echo '#!/bin/bash' > script.sh
+echo 'echo "Hallo!!"' >> script.sh
+./script.sh
+d) chmod 751 script.sh
+ ls -l script.sh
+-rwxr-x--x 1 s1elcrem s1elcrem 27 Jun 19 10:51 script.sh
+R steht jeweils für read, w für write und x für execute. Das erste Zeichentripel bezieht sich auf den Besitzer, d.h. der Besitzer kann die Datei lesen, schreiben und ausführen. Das folgende Tripel ist für Mitglieder der Gruppe: sie können die Datei lesen und ausführen, aber nicht schreiben. Das letzte Tripel ist für alle anderen Nutzer.
+Aufgabe 4
+wget -O FPO2020.pdf https://www.uni-trier.de/fileadmin/fb4/INF/BA_MA/FPO_BSc_1F-HF-NF_Informatik_2020-07-27.pdf
+Aufgabe 5
+Ich habe mich erst vom Server abgemeldet und dann die Verbindung mit  -L 8080:localhost:3000 wieder neu aufgebaut.
+Der Browser sendet beim Aufrufen von http://localhost:8080 eine HTTP-Anfrage an den Port 8080, welche vom SSH-Client dort abgefangen und verschlüsselt werden, damit sie über die bereits bestehende Verbindung durch das Internet an den Server weitergeleitet werden. Der SSH-Server empfängt dann das Paket, entschlüsselt es und leitet es lokal an den Port 3000. Der Rückweg erfolgt auf dem gleichen Weg, d.h. die Antwort wird wieder im Tunnel verschlüsselt, und ist dann wieder entschlüsselt im Browser.
+
