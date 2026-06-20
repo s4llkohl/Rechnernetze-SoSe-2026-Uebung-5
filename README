@@ -1,1 +1,31 @@
-Hier könnten Ihre Lösungen stehen...
+Aufgabe 2
+
+Man muss nun kein Passwort auf dem Server eingeben, sondern nur noch eine Passphrase für den ssh-key auf dem PC.
+Das ist sicherer, weil man Passwörter theoretisch bruteforcen könnte, ein ssh-key ist dafür zu kompliziert. Außerdem muss man ein Passwort an den Server schicken, was auch bei verschlüsselten Verbindungen ein Restrisiko hat, während der private-key beim ssh-key-Verfahren nie den PC verlässt und somit auch nicht herausgefunden werden kann. Falls der Sever komprommitiert ist, könnte ein Passwort abgegriffen werden, das kann mit ssh-key-Verfahren nicht passieren, da kein Passwort übertragen wird.
+
+Aufgabe 3
+
+a) Server: mkdir 1 2
+b) PC: echo "testende Testtextdatei" > datei.txt
+   scp datei.txt s1lugron@2026s.ag-syssoft.org:~/1/
+c) Server: nano script.sh -> #!/bin/bash
+                             echo "testende Testausgabe"
+   ./script.sh -> Permission denied
+d) chmod u=rwx,g=rx,o=x script.sh
+   ls -l
+   total 4
+   -rwxr-x--x 1 s1lugron s1lugron 40 Jun 20 19:44 script.sh
+   
+   Wie immer mit Reihenfolge user, group, others: rwx (lesen, schreiben, ausführen), r-x (lesen und ausführen) und --x (nur ausführen)
+
+Aufgabe 4
+wget -O FPO2020.pdf https://ordnungen.uni-trier.de/FPO_BSc_1F-HF-NF_Informatik_2020-07-27.pdf
+
+Aufgabe 5
+ssh -L 8080:localhost:3000 s1lugron@2026s.ag-syssoft.org
+-L aktiviert Tunneling
+8080 Port auf PC, den man im Browser öffnet, dann kommt man auf Webserver, auf dem steht: Willkommen zur SSH Tunneling Uebung Wenn du das siehst, funktioniert der Tunnel!
+
+
+Datenfluss:
+Browser sendet HTTP-Anfrage an localhost:8080, SSH-Client verschlüsselt HTTP-Pakete und versendet sie über SSH-Verbindung an den Server. Server entschlüsselt SSH-Pakete und merkt, dass sie für Port 3000 sind und gibt sie an den Webserver auf Port 3000 weiter. Der verarbeitet die Anfrage und gibt Antwort an den SSH-Server, dann geht das ganze wieder in die andere Richtung.
