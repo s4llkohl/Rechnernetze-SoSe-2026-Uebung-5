@@ -1,1 +1,65 @@
-Hier könnten Ihre Lösungen stehen...
+<Aufgabe 2>
+Durch das Teilen des Public keys mit dem Server, braucht man nichtmehr das Passwort zu seinem Usernamen eingeben 
+und ist automatisch von dem selben Computer eingeloggt nachdem man sich verbunden hat .
+
+Sicherer ist es wahrscheinlich da kein Passwort übertragen wird , da die ganze sache eine asymmetrische Kryptographie ist kann man ohne Private-Key, 
+welche auf dem eigenen Rechner bleibt, nicht viel mit dem Public-Key anfangen, selbst wenn man ihn irgendwie abfängt.
+
+<Aufgabe 3>
+<A>
+mkdir ~/1   // make directory für Ordner 1
+mkdir ~/2   // make directory für Ordner 2
+
+<B>
+scp $env:USERPROFILE\Desktop\Test.txt s4dazerb@2026s.ag-syssoft.org:~/1/  // scp befehl "was" -> "wohin" (lokal, denke ich muss das erstellen der txt datei nciht erläutern)
+
+<C>
+cd 2    // in Ordner 2 Wechseln 
+
+nano script.sh  // Script erstellen bzw öffnen 
+            while true
+            do
+                echo "6"
+                sleep 1
+                echo "7"
+                sleep 1
+            done    // das Script
+            
+chmod +x script.sh // Script ausführbar machen
+
+./script.sh // Script ausführen
+
+<4>
+chmod 751 script.sh  // Rechte setzen 
+
+-rwxr-x--x 1 s4dazerb s4dazerb 61 Jun 23 09:24 script.sh  // rwx für Besitzer, r-x für Gruppe, --x für andere r= read, w= write, x= execute
+
+<Aufgabe 4>
+wget -O FPO2020.pdf https://ordnungen.uni-trier.de/FPO_BSc_1F-HF-NF_Informatik_2020-07-27.pdf
+
+<Aufgabe 5>
+Leider klappt es bei mir nicht so wie es soll, aber so wäre das vorgehen
+ssh -N -L 8080:localhost:3000 user@server
+dann den localhost auf dem port 8080 öffnen
+
+Browser
+  │
+  │  HTTP-Request an localhost:8080
+  ▼
+SSH-Client (lokal, Port 8080)
+  │
+  │  Anfrage wird in SSH-Protokoll verpackt (verschlüsselt)
+  │  und über die bestehende SSH-Verbindung gesendet
+  ▼
+SSH-Server (Remote, Port 22)
+  │
+  │  SSH-Paket entpacken → plain HTTP
+  │  Verbindung zu localhost:3000 aufbauen (loopback intern)
+  ▼
+Webserver (Remote, Port 3000)
+  │
+  │  HTTP-Response zurück durch denselben Weg
+  ▼
+Browser empfängt Antwort
+
+so in etwa sollte es dann ablaufen wenn es funktionieren würde
