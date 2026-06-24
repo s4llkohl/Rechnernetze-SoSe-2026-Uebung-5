@@ -1,0 +1,60 @@
+Aufgabe 1
+Verbindung hergestellt mit
+ssh s4jazuck@2026s.ag-syssoft.org
+Anschließend Passwort geändert mit
+passwd
+
+Aufgabe 2
+Vor der Änderung wurde eine Passwort eingabe verlangt.
+Nach der Änderung wurde man nach dem Befehl ssh benutzername@server direkt verbunden, ohne Eingabe eines Passwortes.
+Der Server prüft also selbst, ob der Client den passenden Schlüssel hat.
+Diese Art der Verschlüsselung ist sicherer, da keine Passwörter übertragen werden und die Authentifizierung auf
+asymmetrischer Kryptographie basiert. Ein Angreifer müsste also den privaten Schlüssel besitzen, um sich erfolgreich
+anmelden zu können. Zudem sind SSH-Schlüssel deutlich resistenter gegen Brute-Force-Angriffe, da nicht einfach so ein
+Passwort erraten werden kann.
+
+Aufgabe 3
+a)mkdir 1 2
+b)Datei erstellen:
+echo text > test.txt
+Datei auf Server laden:
+scp test.txt s4jazuck@2026s.ag-syssoft.org:~/1/
+c)cd ~/2
+nano A3c.sh
+Inhalt von A3c.sh: #!/bin/bash echo Hallo
+chmod +x A3c.sh
+./A3c.sh
+d)
+1. chmod u=rwx A3c.sh
+ls- l
+total 4
+-rwxrwxr-x 1 s4jazuck s4jazuck 25 Jun 24 06:57 A3c.sh
+-> erstes rwx: Besitzer darf lesen, schreiben und ausführen
+-> zweites rwx: Gruppenmitglieder dürfen lesen, schreiben und ausführen
+-> r-x: andere dürfen lesen und ausführen
+2.
+chmod g=rx A3c.sh
+ls -l
+total 4
+-rwxr-xr-x 1 s4jazuck s4jazuck 25 Jun 24 06:57 A3c.sh
+-> rwx: Besitzer darf weiterhin lesen, schreiben und ausführen
+-> erstes r-x: Gruppenmitglieder dürfen nur noch lesen und ausführen, das w (die Berechtigung zu schreiben) wurde entfernt
+-> zweites r-x: andere dürfen weiterhin lesen und ausführen
+3. chmod o=x A3c.sh
+ls -l
+total 4
+-rwxr-x--x 1 s4jazuck s4jazuck 25 Jun 24 06:57 A3c.sh
+-> rwx: Besitzer darf weiterhin lesen, schreiben und ausführen
+-> r-x: Gruppenmitglieder dürfen weiterhin nur noch lesen und ausführen
+-> --x: andere dürfen nur noch und ausführen, das r (die Berechtigung zu lesen) wurde entfernt
+
+Aufgabe 4
+wget -O FPO2020.pdf https://ordnungen.uni-trier.de/FPO_BSc_1F-HF-NF_Informatik_2020-07-27.pdf
+ls -l
+
+Aufgabe 5
+ssh -L 8080:localhost:3000 s4jazuck@2026s.ag-syssoft.org
+Dann habe ich in meinem Browser http://localhost:8080 geöffnet und so den Webserver erreicht.
+Der Browser sendet seine HTTP-Anfragen an den lokalen Port 8080. Der SSH-Client leitet diese Daten durch den
+verschlüsselten SSH-Tunnel zum Server weiter. Der SSH-Server gibt die Daten dann an den auf Port 3000 laufenden Webserver
+weiter. Die Antworten des Webservers werden über denselben Weg zurück an den Browser übertragen.
