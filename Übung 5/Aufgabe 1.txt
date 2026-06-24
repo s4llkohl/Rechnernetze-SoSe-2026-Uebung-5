@@ -1,0 +1,36 @@
+Last login: Mon Jun 22 19:34:54 on ttys000
+mariereichert@MacBookAir ~ % ssh s3mereic@2026s.ag-syssoft.org 
+s3mereic@2026s.ag-syssoft.org's password: 
+Welcome to Ubuntu 24.04.3 LTS (GNU/Linux 6.8.0-71-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Mon Jun 22 17:36:39 UTC 2026
+
+  System load:  0.0               Processes:             103
+  Usage of /:   6.2% of 47.39GB   Users logged in:       0
+  Memory usage: 19%               IPv4 address for eth0: 138.68.104.179
+  Swap usage:   0%                IPv4 address for eth0: 10.19.0.5
+
+Expanded Security Maintenance for Applications is not enabled.
+
+57 updates can be applied immediately.
+1 of these updates is a standard security update.
+To see these additional updates run: apt list --upgradable
+
+Enable ESM Apps to receive additional future security updates.
+See https://ubuntu.com/esm or run: sudo pro status
+
+
+*** System restart required ***
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+s3mereic@2026s-cn:~$ 
