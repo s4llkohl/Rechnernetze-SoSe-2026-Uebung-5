@@ -1,0 +1,93 @@
+Aufgabe 2:
+Zunächst wurde ein SSH-Schlüsselpaar erzeugt:
+ssh-keygen -t ed25519
+Anschließend wurde der öffentliche Schlüssel in die Datei
+~/.ssh/authorized_keys eingetragen.
+Danach konnte die Verbindung mit
+ssh s4yaniji@2026s.ag-syssoft.org
+ohne Passworteingabe hergestellt werden.
+Veränderung:
+Nach dem Einrichten des SSH-Keypairs musste beim Login kein Passwort mehr eingegeben werden.
+Sicherheit:
+Die Authentifizierung mit SSH-Schlüsseln ist sicherer, da kein Passwort über das Netzwerk übertragen wird. Außerdem sind die Schlüssel sehr lang und schwer durch Brute-Force-Angriffe zu erraten.
+
+
+
+
+
+Aufgabe 3:
+a) Zwei Verzeichnisse im Home-Verzeichnis erstellt:
+mkdir 1 2
+Kontrolle:
+ls
+Ausgabe:
+1  2
+
+b) Eine lokale Textdatei erstellt und auf den Server hochgeladen:
+Lokal:
+echo "Hallo Rechnernetze" > test.txt
+Upload:
+scp test.txt s4yaniji@2026s.ag-syssoft.org:~/1/
+Kontrolle auf dem Server:
+ls ~/1
+Ausgabe:
+test.txt
+
+c) Im Verzeichnis 2 ein Shellscript erstellt:
+cd ~/2
+nano script.sh
+Inhalt des Scripts:
+#!/bin/bash
+echo "Hallo Rechnernetze"
+Ausführungsversuch:
+./script.sh
+Ausgabe:
+Permission denied
+
+d) Berechtigungen geändert:
+chmod 751 script.sh
+Kontrolle:
+ls -l script.sh
+Ausgabe:
+-rwxr-x--x 1 s4yaniji s4yaniji 39 Jun 25 15:20 script.sh
+Erklärung:
+Die Zeichenfolge rwxr-x--x beschreibt die Zugriffsrechte.
+rwx : Besitzer darf lesen, schreiben und ausführen.
+r-x : Gruppenmitglieder dürfen lesen und ausführen.
+--x : Andere Benutzer dürfen das Script nur ausführen.
+Nach dem Ändern der Rechte konnte das Script erfolgreich ausgeführt werden:
+./script.sh
+Ausgabe:
+Hallo Rechnernetze
+
+
+
+
+
+Aufgabe 4:
+Die Fachprüfungsordnung wurde direkt auf dem Server mit wget heruntergeladen.
+Verwendeter Befehl:
+wget https://ordnungen.uni-trier.de/FPO_BSc_1F-HF-NF_Informatik_2020-07-27.pdf -O FPO2020.pdf
+Anschließend wurde überprüft, ob die Datei erfolgreich gespeichert wurde:
+ls -l FPO2020.pdf
+Ausgabe:
+-rw-r--r-- 1 s4yaniji s4yaniji 450203 Jun 25 15:24 FPO2020.pdf
+Die Datei wurde erfolgreich im Home-Verzeichnis unter dem Namen FPO2020.pdf gespeichert.
+
+
+
+
+
+Aufgabe 5:
+Zur Einrichtung der lokalen Portweiterleitung wurde folgender Befehl verwendet:
+ssh -L 8080:localhost:3000 s4yaniji@2026s.ag-syssoft.org
+Anschließend wurde im Browser die Adresse
+http://localhost:8080
+aufgerufen.
+Die Seite „Willkommen zur SSH Tunneling Übung“ wurde erfolgreich angezeigt, wodurch die korrekte Funktion des Tunnels bestätigt wurde.
+Datenfluss:
+1. Der Browser sendet eine Anfrage an localhost:8080 auf dem eigenen Rechner.
+2. Die SSH-Verbindung leitet die Daten verschlüsselt durch den SSH-Tunnel an den Server weiter.
+3. Auf dem Server werden die Daten an den lokalen Webserver auf Port 3000 weitergeleitet.
+4. Die Antwort des Webservers wird über den SSH-Tunnel zurück an den Browser gesendet und dort angezeigt.
+Durch die lokale Portweiterleitung kann ein Dienst genutzt werden, der normalerweise nur direkt auf dem Server erreichbar ist.
